@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+   id String @id @default(cuid())
+   firebaseUid String @unique
+   name String?
+   email String @unique
+   photoUrl String?
+   
+   role Role @default(USER)
+   tripCoins Int @default(150)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  USER
+  ADMIN
+}
